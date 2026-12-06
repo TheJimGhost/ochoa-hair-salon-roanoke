@@ -1,0 +1,54 @@
+---
+import { BUSINESS, REVIEW_HIGHLIGHTS } from "../data/business";
+---
+
+<section class="section section-cream" id="reviews">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-copper" data-i18n="reviewsEyebrow">Roanoke Reputation</span>
+        <h2 class="section-title" data-i18n="reviewsTitle">Trusted on Williamson Road</h2>
+      </div>
+
+      <div class="score-pill" aria-label={`Rated ${BUSINESS.rating} out of 5 stars across ${BUSINESS.reviewCount} reviews`}>
+        <span class="score-number">{BUSINESS.rating}</span>
+        <div>
+          <div class="score-stars" aria-hidden="true">★★★★☆</div>
+          <div class="score-meta" data-i18n="scoreMeta">4.5★ average across 103+ customer reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        REVIEW_HIGHLIGHTS.map((item) => (
+          <article class="review-card reveal">
+            <div>
+              <span class="review-badge" data-i18n={item.badgeKey}>{item.badge}</span>
+              <p class="review-quote" data-i18n={item.quoteKey}>{item.quote}</p>
+            </div>
+            <div class="review-author">
+              <strong data-i18n={item.authorKey}>{item.author}</strong>
+              <span data-i18n={item.metaKey}>{item.meta}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-footer reveal">
+      <a
+        href={BUSINESS.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-dark"
+        data-i18n="readAllReviews"
+      >
+        View Ochoa Hair Salon on Google Maps →
+      </a>
+      <button type="button" class="btn btn-dark js-open-booking" data-i18n="bookChair">
+        Request a Chair
+      </button>
+    </div>
+  </div>
+</section>

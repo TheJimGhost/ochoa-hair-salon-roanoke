@@ -1,0 +1,81 @@
+---
+import { BUSINESS, SERVICES } from "../data/business";
+---
+
+<section class="section section-warm" id="services">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-copper" data-i18n="servicesEyebrow">Menu of Services</span>
+        <h2 class="section-title" data-i18n="servicesTitle">Fades, Beard Trims &amp; Family Salon</h2>
+        <p class="section-intro" data-i18n="servicesIntro">
+          Walk in 7 days a week or request a chair ahead. Typical Roanoke price ranges are shown below; your barber or stylist confirms exact pricing at consultation. Cash only.
+        </p>
+      </div>
+
+      <div class="service-tabs" role="tablist" aria-label="Service category filter">
+        <button type="button" class="filter-pill is-active" data-service-filter="all" role="tab" aria-selected="true" data-i18n="tabAll">
+          All Services
+        </button>
+        <button type="button" class="filter-pill" data-service-filter="fades" role="tab" aria-selected="false" data-i18n="tabFades">
+          Fades &amp; Cuts
+        </button>
+        <button type="button" class="filter-pill" data-service-filter="beard" role="tab" aria-selected="false" data-i18n="tabBeard">
+          Beard &amp; Razor
+        </button>
+        <button type="button" class="filter-pill" data-service-filter="family" role="tab" aria-selected="false" data-i18n="tabFamily">
+          Kids &amp; Family
+        </button>
+        <button type="button" class="filter-pill" data-service-filter="salon" role="tab" aria-selected="false" data-i18n="tabSalon">
+          Women’s &amp; Curls
+        </button>
+      </div>
+    </div>
+
+    <div class="services-grid" id="services-grid">
+      {
+        SERVICES.map((srv) => (
+          <article class={`service-card reveal${srv.featured ? " is-featured" : ""}`} data-category={srv.categories}>
+            <div>
+              <div class="service-top">
+                <span class="service-tag" data-i18n={srv.tagKey}>{srv.tagDefault}</span>
+                <span class="service-price">{srv.price}</span>
+              </div>
+              <h3 data-i18n={srv.nameKey}>{srv.name}</h3>
+              <p data-i18n={srv.descKey}>{srv.description}</p>
+            </div>
+
+            <div class="service-foot">
+              <span class="service-duration">{srv.duration}</span>
+              <button
+                type="button"
+                class="service-cta js-open-booking"
+                data-service={srv.optionValue}
+                data-i18n="requestChair"
+              >
+                Request Chair →
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="walkin-banner reveal">
+      <div>
+        <h3 data-i18n="walkinBannerTitle">Cash-Only Heads-Up &amp; Late Weekend Hours Until 9:00 PM.</h3>
+        <p data-i18n="walkinBannerSub">
+          Need a fresh fade after work or a Sunday evening family cut? We stay open until 7:30 PM Mon–Fri and until 9:00 PM Sat &amp; Sun. Please bring cash.
+        </p>
+      </div>
+      <div class="walkin-actions">
+        <button type="button" class="btn btn-copper js-open-booking" data-i18n="bookChair">
+          Request a Chair
+        </button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light" data-i18n="callShop">
+          Call {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

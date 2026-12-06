@@ -1,0 +1,83 @@
+---
+import { getImage, Image } from "astro:assets";
+import { GALLERY_PLATES } from "../data/business";
+
+const preparedPlates = await Promise.all(
+  GALLERY_PLATES.map(async (plate) => {
+    const full = await getImage({
+      src: plate.image,
+      width: 1400,
+      format: "webp",
+      quality: 84,
+    });
+    return {
+      ...plate,
+      lightboxSrc: full.src,
+    };
+  })
+);
+---
+
+<section class="section section-charcoal" id="gallery">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-copper" data-i18n="galleryEyebrow">Style &amp; Studio Lookbook</span>
+        <h2 class="section-title section-title-light" data-i18n="galleryTitle">Craft Plates &amp; Service Guide</h2>
+        <p class="section-intro" data-i18n="galleryIntro">
+          Explore our monochrome &amp; copper craft plates highlighting core services, late-night weekend hours, and arrival notes. Click any plate to inspect in the full lightbox.
+        </p>
+      </div>
+
+      <div class="service-tabs" role="tablist" aria-label="Lookbook filter">
+        <button type="button" class="filter-pill is-active" data-gallery-filter="all" role="tab" aria-selected="true" data-i18n="galAll">
+          All Plates
+        </button>
+        <button type="button" class="filter-pill" data-gallery-filter="fades" role="tab" aria-selected="false" data-i18n="galFades">
+          Fades
+        </button>
+        <button type="button" class="filter-pill" data-gallery-filter="beard" role="tab" aria-selected="false" data-i18n="galBeard">
+          Beards
+        </button>
+        <button type="button" class="filter-pill" data-gallery-filter="family" role="tab" aria-selected="false" data-i18n="galFamily">
+          Family
+        </button>
+        <button type="button" class="filter-pill" data-gallery-filter="salon" role="tab" aria-selected="false" data-i18n="galSalon">
+          Women’s &amp; Curls
+        </button>
+        <button type="button" class="filter-pill" data-gallery-filter="shop" role="tab" aria-selected="false" data-i18n="galShop">
+          Hours &amp; Map
+        </button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      {
+        preparedPlates.map((plate) => (
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-cat={plate.category}
+            data-full={plate.lightboxSrc}
+            data-caption={plate.caption}
+            data-caption-key={plate.captionKey}
+          >
+            <Image
+              src={plate.image}
+              alt={plate.alt}
+              widths={[380, 620]}
+              sizes="(max-width: 680px) 100vw, (max-width: 1040px) 50vw, 33vw"
+              format="webp"
+              quality={84}
+              loading="lazy"
+            />
+            <span class="gallery-caption">
+              <span data-i18n={plate.labelKey}>{plate.label}</span>
+              <span class="gallery-expand" data-i18n="galExpand">Inspect ↗</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

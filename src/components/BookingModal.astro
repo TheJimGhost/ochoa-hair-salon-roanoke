@@ -1,0 +1,101 @@
+---
+import { BUSINESS, SERVICES } from "../data/business";
+---
+
+<div class="modal" id="booking-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close chair request dialog">&times;</button>
+
+    <div id="booking-form-view">
+      <span class="eyebrow eyebrow-copper" data-i18n="modalEyebrow">Ochoa Hair Salon · Williamson Rd</span>
+      <h2 class="modal-title" id="booking-modal-title" data-i18n="modalTitle">Request Your Chair</h2>
+      <p class="modal-sub" data-i18n="modalSub">
+        Pick your service, stylist preference, and preferred time window. We’ll prepare an instant text or direct call to {BUSINESS.phoneDisplay}.
+      </p>
+
+      <div class="modal-cash-notice" data-i18n="modalCashNotice">
+        Heads-Up: Ochoa Hair Salon is cash-only. Please bring cash (and a reference photo if you have one!).
+      </div>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="form-row">
+          <label for="bk-service" data-i18n="lblService">Service</label>
+          <select id="bk-service" name="service" required>
+            {
+              SERVICES.map((srv) => (
+                <option value={srv.optionValue}>
+                  {srv.name} ({srv.price})
+                </option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="bk-stylist" data-i18n="lblStylist">Barber / Stylist Preference</label>
+            <select id="bk-stylist" name="stylist">
+              <option value="First Available Chair">First Available Chair</option>
+              <option value="Jose">Jose</option>
+              <option value="Men's Fade & Barber Specialist">Men’s Fade &amp; Barber</option>
+              <option value="Women's & Curly Hair Stylist">Women’s &amp; Curly Stylist</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="bk-day" data-i18n="lblDay">Preferred Day</label>
+            <select id="bk-day" name="day">
+              <option value="Today (Walk-In / Same Day)">Today (Same Day)</option>
+              <option value="Tomorrow">Tomorrow</option>
+              <option value="Saturday (Open until 9 PM)">Saturday (Until 9 PM)</option>
+              <option value="Sunday (Open until 9 PM)">Sunday (Until 9 PM)</option>
+              <option value="Next Week">Next Week</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="bk-time" data-i18n="lblTime">Time Window</label>
+            <select id="bk-time" name="time">
+              <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+              <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+              <option value="Evening (4 PM – 7:30 PM)">Evening (4 PM – 7:30 PM)</option>
+              <option value="Late Night Weekend (6 PM – 9 PM Sat/Sun)">Late Weekend (6 PM – 9 PM)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="bk-name" data-i18n="lblName">Your Name</label>
+            <input type="text" id="bk-name" name="name" placeholder="e.g. Carlos / Maria" required />
+          </div>
+        </div>
+
+        <p class="form-error" id="booking-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-copper btn-full btn-lg" data-i18n="prepareRequest">
+          Prepare Chair Request
+        </button>
+      </form>
+    </div>
+
+    <div id="booking-confirm-view" class="booking-confirm" hidden>
+      <div class="confirm-badge" aria-hidden="true">✓</div>
+      <h3 class="modal-title" data-i18n="confirmTitle">Chair Request Ready</h3>
+      <p class="modal-sub" data-i18n="confirmSub">
+        Send your pre-filled text message directly to Ochoa Hair Salon, or call now to check live chair availability.
+      </p>
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div class="confirm-actions">
+        <a href="#" id="sms-launch-btn" class="btn btn-copper btn-full btn-lg" data-i18n="sendSms">
+          Text Request to {BUSINESS.phoneDisplay}
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full" data-i18n="callDirect">
+          Call {BUSINESS.phoneDisplay} Directly
+        </a>
+        <button type="button" class="btn btn-ghost-light btn-full" id="booking-reset-btn" data-i18n="editRequest">
+          Edit Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

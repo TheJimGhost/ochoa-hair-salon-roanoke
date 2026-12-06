@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <Image
+      src={SHOP_IMAGES.hero}
+      alt=""
+      widths={[960, 1400, 1600]}
+      sizes="100vw"
+      format="webp"
+      quality={86}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-top-pills">
+      <span class="status-pill js-open-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="js-status-text">Open 7 Days · Until 9 PM Sat–Sun</span>
+      </span>
+      <span class="cash-pill" data-i18n="cashPill">Cash Only · Please Bring Cash</span>
+    </div>
+
+    <span class="hero-welcome" data-i18n="heroWelcome">
+      Bienvenidos · 3626 Williamson Rd · Roanoke, VA
+    </span>
+
+    <h1 class="hero-title" data-i18n-html="heroTitle">
+      Sharp Fades.<br /><em>Late-Night Chairs.</em>
+    </h1>
+
+    <p class="hero-lead" data-i18n="heroLead">
+      Bilingual hair salon and barbershop on Williamson Road built for the whole family. Precision skin fades, clean beard trims, women’s cuts, curls, and kids’ styles—open every day with late weekend hours until 9:00 PM.
+    </p>
+
+    <div class="hero-cta-row">
+      <button type="button" class="btn btn-copper btn-lg js-open-booking" data-i18n="reserveChair">
+        Request a Chair
+      </button>
+      <a href="#services" class="btn btn-outline-light btn-lg" data-i18n="viewMenu">
+        Explore Services
+      </a>
+      <a href={BUSINESS.phoneHref} class="btn btn-ghost-light btn-lg" data-i18n="callNow">
+        Call {BUSINESS.phoneDisplay}
+      </a>
+    </div>
+
+    <div class="hero-proof-bar">
+      <div class="proof-cell">
+        <span class="proof-key" data-i18n="proofRatingKey">Roanoke Rating</span>
+        <span class="proof-val" data-i18n="proofRatingVal">4.5★ Across 103+ Reviews</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-key" data-i18n="proofHoursKey">Late-Night Weekends</span>
+        <span class="proof-val" data-i18n="proofHoursVal">Mon–Fri 9–7:30 · Sat–Sun Until 9 PM</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-key" data-i18n="proofCashKey">Payment Heads-Up</span>
+        <span class="proof-val" data-i18n="proofCashVal">Cash-Only Salon · Honest Local Rates</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-key" data-i18n="proofLangKey">Bilingual Floor</span>
+        <span class="proof-val" data-i18n="proofLangVal">English &amp; Español · Family Friendly</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="heads-up-strip" aria-label="Visitor tips">
+  <div class="container heads-up-inner">
+    <div class="heads-up-item">
+      <span class="heads-up-dot" aria-hidden="true"></span>
+      <span>
+        <strong data-i18n="headsCashLabel">Cash-Only Heads-Up:</strong>
+        <span data-i18n="headsCashText">Please bring cash for your cut or styling session.</span>
+      </span>
+    </div>
+    <div class="heads-up-item">
+      <span class="heads-up-dot" aria-hidden="true"></span>
+      <span>
+        <strong data-i18n="headsBackLabel">Finding the Door:</strong>
+        <span data-i18n="headsBackText">3626 Williamson Rd — entrance is around the back of the building.</span>
+      </span>
+    </div>
+    <div class="heads-up-item">
+      <span class="heads-up-dot" aria-hidden="true"></span>
+      <span>
+        <strong data-i18n="headsPhotoLabel">Pro Tip:</strong>
+        <span data-i18n="headsPhotoText">Bring a reference photo so your stylist matches your exact look.</span>
+      </span>
+    </div>
+  </div>
+</aside>

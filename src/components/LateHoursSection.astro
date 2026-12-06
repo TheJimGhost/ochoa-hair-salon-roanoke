@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import { SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-jet" id="late-hours">
+  <div class="container">
+    <div class="studio-grid">
+      <div class="studio-visual-card reveal">
+        <Image
+          src={SHOP_IMAGES.lateHours}
+          alt="Ochoa Hair Salon architectural clock plate highlighting late-night weekend hours until 9:00 PM"
+          widths={[480, 760]}
+          sizes="(max-width: 1040px) 100vw, 48vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+        <div class="studio-visual-caption" data-i18n="studioCaption">
+          Sat &amp; Sun open until 9:00 PM · 3626 Williamson Rd, Roanoke, VA
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow eyebrow-copper" data-i18n="studioEyebrow">Open Late · English &amp; Español</span>
+        <h2 class="section-title section-title-light" data-i18n="studioTitle">
+          Built Around Real Roanoke Schedules
+        </h2>
+        <p class="section-intro" data-i18n="studioLead">
+          Most salons close right as your day ends. Ochoa Hair Salon keeps the lights on until 7:30 PM all week and until 9:00 PM every Saturday and Sunday—with bilingual barbers and stylists ready for walk-ins or chair requests.
+        </p>
+
+        <div class="team-list">
+          <div class="team-item">
+            <strong data-i18n="team1Title">Jose — Client-Favorite Stylist &amp; Barber</strong>
+            <span data-i18n="team1Role">
+              Praised in Roanoke reviews for detailed, efficient cuts and friendly care.
+            </span>
+          </div>
+          <div class="team-item">
+            <strong data-i18n="team2Title">Multi-Chair Bilingual Team</strong>
+            <span data-i18n="team2Role">
+              Full barbershop &amp; salon crew speaking both English and Español—request your favorite chair or take the next open seat.
+            </span>
+          </div>
+          <div class="team-item">
+            <strong data-i18n="team3Title">Reference Photos Encouraged</strong>
+            <span data-i18n="team3Role">
+              Bring a photo of your ideal fade height, beard line, or layered cut so we nail the details on the first pass.
+            </span>
+          </div>
+        </div>
+
+        <div class="amenity-chips">
+          <span class="amenity-chip amenity-chip-copper" data-i18n="am1">Open Until 9 PM Sat–Sun</span>
+          <span class="amenity-chip amenity-chip-copper" data-i18n="am2">Cash-Only Salon</span>
+          <span class="amenity-chip" data-i18n="am3">English &amp; Español</span>
+          <span class="amenity-chip" data-i18n="am4">Kids &amp; Families Welcome</span>
+          <span class="amenity-chip" data-i18n="am5">Entrance Around the Back</span>
+        </div>
+
+        <button type="button" class="btn btn-copper btn-lg js-open-booking" data-i18n="bookWithTeam">
+          Request Jose or Next Open Chair
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

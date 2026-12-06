@@ -1,0 +1,96 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label={BUSINESS.name}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="2" width="24" height="28" rx="12" stroke="#c96f3b" stroke-width="1.8" />
+          <path d="M11.5 9.5L19.5 21M20.5 9.5L12.5 21" stroke="#f5f2ed" stroke-width="1.9" stroke-linecap="round" />
+          <circle cx="11.5" cy="23.2" r="2.4" stroke="#e39463" stroke-width="1.6" />
+          <circle cx="20.5" cy="23.2" r="2.4" stroke="#e39463" stroke-width="1.6" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub" data-i18n="brandSub">Salon &amp; Barbershop · Williamson Rd</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#craft" data-i18n="navCraft">Craft</a>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#late-hours" data-i18n="navStudio">Late Hours</a>
+      <a href="#gallery" data-i18n="navGallery">Lookbook</a>
+      <a href="#reviews" data-i18n="navReviews">Reviews</a>
+      <a href="#visit" data-i18n="navVisit">Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language toggle">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+
+      <button type="button" class="btn btn-copper btn-sm js-open-booking" data-i18n="bookChair">
+        Request a Chair
+      </button>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <span class="brand-name">{BUSINESS.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="drawer-lang">
+      <span data-i18n="langLabel">Language / Idioma</span>
+      <div class="lang-switch" role="group" aria-label="Mobile language toggle">
+        <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="#craft" data-close-drawer data-i18n="navCraft">Craft</a>
+      <a href="#services" data-close-drawer data-i18n="navServices">Services</a>
+      <a href="#late-hours" data-close-drawer data-i18n="navStudio">Late Hours</a>
+      <a href="#gallery" data-close-drawer data-i18n="navGallery">Lookbook</a>
+      <a href="#reviews" data-close-drawer data-i18n="navReviews">Reviews</a>
+      <a href="#visit" data-close-drawer data-i18n="navVisit">Visit</a>
+    </nav>
+
+    <button type="button" class="btn btn-copper btn-full js-open-booking" data-close-drawer data-i18n="bookChair">
+      Request a Chair
+    </button>
+    <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full" data-i18n="callNow">
+      Call {BUSINESS.phoneDisplay}
+    </a>
+
+    <div class="drawer-meta">
+      <span>{BUSINESS.fullAddress}</span>
+      <span data-i18n="cashPill">Cash Only · Please Bring Cash</span>
+    </div>
+  </div>
+</div>

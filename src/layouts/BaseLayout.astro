@@ -1,0 +1,81 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+import { buildStructuredData } from "../data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Ochoa Hair Salon — Urban Hair Salon & Barbershop | 3626 Williamson Rd, Roanoke VA",
+  description = "Ochoa Hair Salon at 3626 Williamson Rd, Roanoke, VA 24012. Bilingual (English & Español) hair salon & barbershop rated 4.5★ across 103+ reviews. Fades, beard trims, family & kids' cuts, women's styling, curls & braids. Open late until 9 PM Sat–Sun. Cash only.",
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? "https://ochoahairsalonroanoke.com").replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${pathname}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const jsonLd = buildStructuredData(siteOrigin, pathname, title, description);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#131214" />
+
+    <!-- Local / GEO Meta Signals -->
+    <meta name="geo.region" content="US-VA" />
+    <meta name="geo.placename" content="Roanoke, Virginia" />
+    <meta name="geo.position" content={`${BUSINESS.lat};${BUSINESS.lng}`} />
+    <meta name="ICBM" content={`${BUSINESS.lat}, ${BUSINESS.lng}`} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Ochoa Hair Salon — 3626 Williamson Rd, Roanoke, VA. Open until 9 PM weekends, English & Español, Cash Only." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Inline SVG Favicon: Copper Arch & Minimalist Shears -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131214'/%3E%3Crect x='10' y='8' width='44' height='48' rx='22' fill='none' stroke='%23c96f3b' stroke-width='2.6'/%3E%3Cpath d='M23 19L39 41M41 19L25 41' stroke='%23f5f2ed' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='45' r='4.5' fill='none' stroke='%23c96f3b' stroke-width='2.4'/%3E%3Ccircle cx='41' cy='45' r='4.5' fill='none' stroke='%23c96f3b' stroke-width='2.4'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Syne + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LocalBusiness / HairSalon + BarberShop JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
+  </body>
+</html>
